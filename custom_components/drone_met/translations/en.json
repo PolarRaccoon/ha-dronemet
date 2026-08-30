@@ -1,0 +1,182 @@
+{
+  "title": "DroneMet",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Flight-condition location",
+        "description": "Choose the location, drone profile, and weather provider. This integration evaluates environmental inputs; it does not authorize a flight.",
+        "data": {
+          "location_name": "Location name",
+          "latitude": "Latitude",
+          "longitude": "Longitude",
+          "drone_model": "Drone profile",
+          "weather_provider": "Weather provider"
+        }
+      },
+      "custom_limits": {
+        "title": "Custom drone limits",
+        "description": "Enter conservative operational limits from the aircraft documentation and your own safety margin. Hard limits produce Bad; values between recommended and hard limits produce Caution.",
+        "data": {
+          "custom_drone_name": "Drone name",
+          "wind_good_max": "Recommended wind maximum (m/s)",
+          "wind_hard_max": "Hard wind maximum (m/s)",
+          "gust_good_max": "Recommended gust maximum (m/s)",
+          "gust_hard_max": "Hard gust maximum (m/s)",
+          "temperature_good_min": "Recommended temperature minimum (°C)",
+          "temperature_good_max": "Recommended temperature maximum (°C)",
+          "temperature_hard_min": "Hard temperature minimum (°C)",
+          "temperature_hard_max": "Hard temperature maximum (°C)",
+          "visibility_good_min": "Recommended visibility minimum (km)",
+          "visibility_hard_min": "Hard visibility minimum (km)",
+          "precipitation_probability_good_max": "Good precipitation probability maximum (%)",
+          "precipitation_probability_caution_max": "Caution precipitation probability maximum (%)",
+          "daylight_good_lux": "Good daylight minimum (lx)",
+          "daylight_caution_lux": "Caution daylight minimum (lx)",
+          "kp_caution_min": "Kp caution threshold",
+          "kp_bad_min": "Kp bad threshold",
+          "satellites_good_min": "Good satellite count minimum",
+          "satellites_caution_min": "Caution satellite count minimum",
+          "flight_altitude_max": "Maximum planned flight altitude (m AGL)",
+          "cloud_clearance_buffer": "Cloud-base caution buffer above flight altitude (m)"
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure flight-condition location",
+        "data": {
+          "location_name": "Location name",
+          "latitude": "Latitude",
+          "longitude": "Longitude",
+          "drone_model": "Drone profile",
+          "weather_provider": "Weather provider"
+        }
+      }
+    },
+    "error": {
+      "invalid_limits": "The limits are inconsistent. Recommended ranges must stay inside hard ranges."
+    },
+    "abort": {
+      "reconfigure_successful": "Configuration updated successfully."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Local inputs and flight policy",
+        "description": "Configured local entities override provider data. Leave an entity empty to use the selected provider. Kp, cloud clearance, and satellite count are advisory unless marked required.",
+        "data": {
+          "weather_entity": "Local weather entity",
+          "local_wind_entity": "Local wind speed sensor",
+          "local_gust_entity": "Local gust speed sensor",
+          "local_precipitation_entity": "Current rain or precipitation sensor",
+          "local_precipitation_probability_entity": "Precipitation probability sensor",
+          "local_temperature_entity": "Local temperature sensor",
+          "local_visibility_entity": "Local visibility sensor",
+          "local_cloud_cover_entity": "Local cloud-cover sensor",
+          "local_low_cloud_cover_entity": "Local low-cloud-cover sensor",
+          "local_cloud_base_entity": "Local cloud-base sensor",
+          "local_illuminance_entity": "Local outdoor illuminance sensor",
+          "local_satellite_entity": "Real satellite-count sensor",
+          "custom_drone_name": "Drone name",
+          "daylight_required": "Require sufficient daylight",
+          "kp_required": "Make Kp part of overall result",
+          "satellites_required": "Make satellite count part of overall result",
+          "cloud_clearance_required": "Make cloud clearance part of overall result"
+        }
+      },
+      "limits": {
+        "title": "Operational limits",
+        "description": "These are decision-support limits, not legal authorization or a substitute for the aircraft manual.",
+        "data": {
+          "wind_good_max": "Recommended wind maximum (m/s)",
+          "wind_hard_max": "Hard wind maximum (m/s)",
+          "gust_good_max": "Recommended gust maximum (m/s)",
+          "gust_hard_max": "Hard gust maximum (m/s)",
+          "temperature_good_min": "Recommended temperature minimum (°C)",
+          "temperature_good_max": "Recommended temperature maximum (°C)",
+          "temperature_hard_min": "Hard temperature minimum (°C)",
+          "temperature_hard_max": "Hard temperature maximum (°C)",
+          "visibility_good_min": "Recommended visibility minimum (km)",
+          "visibility_hard_min": "Hard visibility minimum (km)",
+          "precipitation_probability_good_max": "Good precipitation probability maximum (%)",
+          "precipitation_probability_caution_max": "Caution precipitation probability maximum (%)",
+          "daylight_good_lux": "Good daylight minimum (lx)",
+          "daylight_caution_lux": "Caution daylight minimum (lx)",
+          "kp_caution_min": "Kp caution threshold",
+          "kp_bad_min": "Kp bad threshold",
+          "satellites_good_min": "Good satellite count minimum",
+          "satellites_caution_min": "Caution satellite count minimum",
+          "flight_altitude_max": "Maximum planned flight altitude (m AGL)",
+          "cloud_clearance_buffer": "Cloud-base caution buffer above flight altitude (m)"
+        }
+      }
+    },
+    "error": {
+      "invalid_limits": "The limits are inconsistent. Recommended ranges must stay inside hard ranges."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "flight_conditions_problem": {
+        "name": "Flight conditions problem"
+      }
+    },
+    "sensor": {
+      "flight_conditions": {
+        "name": "Flight conditions",
+        "state": {"good": "Good", "caution": "Caution", "bad": "Bad"}
+      },
+      "condition_wind": {
+        "name": "Wind condition",
+        "state": {"good": "Good", "caution": "Caution", "bad": "Bad"}
+      },
+      "condition_gusts": {
+        "name": "Gust condition",
+        "state": {"good": "Good", "caution": "Caution", "bad": "Bad"}
+      },
+      "condition_precipitation": {
+        "name": "Precipitation condition",
+        "state": {"good": "Good", "caution": "Caution", "bad": "Bad"}
+      },
+      "condition_temperature": {
+        "name": "Temperature condition",
+        "state": {"good": "Good", "caution": "Caution", "bad": "Bad"}
+      },
+      "condition_visibility": {
+        "name": "Visibility condition",
+        "state": {"good": "Good", "caution": "Caution", "bad": "Bad"}
+      },
+      "condition_daylight": {
+        "name": "Daylight condition",
+        "state": {"good": "Good", "caution": "Caution", "bad": "Bad"}
+      },
+      "condition_kp": {
+        "name": "Kp condition",
+        "state": {"good": "Good", "caution": "Caution", "bad": "Bad"}
+      },
+      "condition_cloud_clearance": {
+        "name": "Cloud clearance condition",
+        "state": {"good": "Good", "caution": "Caution", "bad": "Bad"}
+      },
+      "condition_satellites": {
+        "name": "Satellite condition",
+        "state": {"good": "Good", "caution": "Caution", "bad": "Bad"}
+      },
+      "wind_speed": {"name": "Wind speed"},
+      "gust_speed": {"name": "Gust speed"},
+      "wind_direction": {"name": "Wind direction"},
+      "temperature": {"name": "Temperature"},
+      "precipitation_probability": {"name": "Precipitation probability"},
+      "precipitation_amount": {"name": "Precipitation amount"},
+      "visibility": {"name": "Visibility"},
+      "illuminance": {"name": "Outdoor illuminance"},
+      "solar_elevation": {"name": "Solar elevation"},
+      "cloud_cover": {"name": "Cloud cover"},
+      "low_cloud_cover": {"name": "Low cloud cover"},
+      "fog_cover": {"name": "Fog cover"},
+      "cloud_base": {"name": "Cloud base"},
+      "kp_index": {"name": "Kp index"},
+      "satellite_count": {"name": "Satellite count"},
+      "last_update": {"name": "Last provider update"}
+    }
+  }
+}

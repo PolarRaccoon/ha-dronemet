@@ -1,0 +1,77 @@
+# Native Home Assistant cards only. Replace every example entity ID.
+type: vertical-stack
+cards:
+  - type: entities
+    title: DroneMet — flight conditions
+    show_header_toggle: false
+    entities:
+      - entity: sensor.dronemet_home_flight_conditions
+        name: Overall conditions
+      - entity: binary_sensor.dronemet_home_flight_conditions_problem
+        name: Attention required
+      - entity: sensor.dronemet_home_condition_visibility
+      - entity: sensor.dronemet_home_condition_daylight
+      - entity: sensor.dronemet_home_condition_cloud_clearance
+      - entity: sensor.dronemet_home_condition_wind
+      - entity: sensor.dronemet_home_condition_gusts
+      - entity: sensor.dronemet_home_condition_precipitation
+      - entity: sensor.dronemet_home_condition_temperature
+      - entity: sensor.dronemet_home_condition_kp
+  - type: grid
+    columns: 2
+    square: false
+    cards:
+      - type: gauge
+        entity: sensor.dronemet_home_visibility
+        name: Visibility
+        min: 0
+        max: 15
+        severity: {red: 0, yellow: 1.5, green: 5}
+      - type: gauge
+        entity: sensor.dronemet_home_outdoor_illuminance
+        name: Outdoor light
+        min: 0
+        max: 10000
+        severity: {red: 0, yellow: 100, green: 1000}
+      - type: gauge
+        entity: sensor.dronemet_home_low_cloud_cover
+        name: Low cloud cover
+        min: 0
+        max: 100
+      - type: gauge
+        entity: sensor.dronemet_home_cloud_base
+        name: Cloud base
+        min: 0
+        max: 1000
+        severity: {red: 0, yellow: 120, green: 220}
+      - type: gauge
+        entity: sensor.dronemet_home_wind_speed
+        name: Wind
+        min: 0
+        max: 12
+        needle: true
+        severity: {green: 0, yellow: 7, red: 10.7}
+      - type: gauge
+        entity: sensor.dronemet_home_gust_speed
+        name: Gusts
+        min: 0
+        max: 14
+        needle: true
+        severity: {green: 0, yellow: 9, red: 10.7}
+      - type: gauge
+        entity: sensor.dronemet_home_precipitation_probability
+        name: Rain probability
+        min: 0
+        max: 100
+        severity: {green: 0, yellow: 10, red: 30}
+      - type: gauge
+        entity: sensor.dronemet_home_temperature
+        name: Temperature
+        min: -10
+        max: 45
+      - type: gauge
+        entity: sensor.dronemet_home_kp_index
+        name: Kp index
+        min: 0
+        max: 9
+        severity: {green: 0, yellow: 5, red: 7}

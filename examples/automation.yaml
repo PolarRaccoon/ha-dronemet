@@ -1,0 +1,17 @@
+# Example only. Replace the entity ID and choose your own notification target.
+alias: Drone pre-flight conditions are good
+description: Notify only after all required condition inputs become good.
+triggers:
+  - trigger: state
+    entity_id: binary_sensor.dronemet_home_flight_conditions_problem
+    to: "off"
+    for: "00:05:00"
+conditions: []
+actions:
+  - action: notify.notify
+    data:
+      title: DroneMet
+      message: >-
+        Configured flight conditions have remained good for five minutes.
+        Complete the legal, airspace, aircraft, battery, and visual checks.
+mode: single
