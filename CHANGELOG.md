@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Refresh the DroneMet logo in Home Assistant and show it in the README.
+- Add a My Home Assistant button that opens DroneMet in the Marketplace or HACS.
+
 ## 0.2.0-beta.7
 
 - Add raw low-cloud-cover and cloud-base entities plus an optional fog-cover
